@@ -3,15 +3,23 @@
     <dimen name="padding_small">8dp</dimen>
     <dimen name="padding_medium">16dp</dimen>
     <dimen name="padding_large">24dp</dimen>
+    <dimen name="margin_xlarge">32dp</dimen>
 
     <dimen name="margin_small">8dp</dimen>
     <dimen name="margin_medium">16dp</dimen>
+    <dimen name="margin_tiny">4dp</dimen>
+    <dimen name="margin_boton_gap">6dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
 
     <dimen name="texto_titulo">22sp</dimen>
     <dimen name="texto_normal">16sp</dimen>
     <dimen name="texto_chico">14sp</dimen>
+    <dimen name="texto_flecha">22sp</dimen>
 
     <dimen name="imagen_item">80dp</dimen>
     <dimen name="imagen_detalle">260dp</dimen>
     <dimen name="imagen_preview">160dp</dimen>
+
+    <dimen name="card_corner_radius">12dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
 </resources>

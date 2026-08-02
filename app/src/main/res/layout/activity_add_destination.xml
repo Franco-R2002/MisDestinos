@@ -18,16 +18,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/margin_medium">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nuevo destino"
-                android:textSize="22sp"
+                android:text="@string/titulo_nuevo_destino"
+                android:textSize="@dimen/texto_titulo"
                 android:textStyle="bold"
                 android:textColor="@color/texto_principal"
-                android:layout_marginBottom="16dp"/>
+                android:layout_marginBottom="@dimen/margin_medium"/>
 
             <EditText
                 android:id="@+id/etNombre"
@@ -40,7 +40,7 @@
                 android:id="@+id/etPais"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margin_small"
                 android:hint="@string/hint_pais"
                 android:inputType="textCapWords"/>
 
@@ -48,7 +48,7 @@
                 android:id="@+id/etDescripcion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margin_small"
                 android:hint="@string/hint_descripcion"
                 android:inputType="textMultiLine|textCapSentences"
                 android:minLines="3"
@@ -58,7 +58,7 @@
                 android:id="@+id/etUrl"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margin_small"
                 android:hint="@string/hint_url"
                 android:inputType="textUri"/>
 
@@ -66,15 +66,15 @@
                 android:id="@+id/btnPrevisualizar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="@dimen/margin_small"
                 android:text="@string/btn_previsualizar"
                 android:backgroundTint="@color/azul_principal"/>
 
             <ImageView
                 android:id="@+id/imgPreview"
                 android:layout_width="match_parent"
-                android:layout_height="160dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="@dimen/imagen_preview"
+                android:layout_marginTop="@dimen/margin_small"
                 android:scaleType="centerCrop"
                 android:background="@color/separador"
                 android:visibility="gone"/>
@@ -83,7 +83,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="16dp">
+                android:layout_marginTop="@dimen/margin_medium">
 
                 <Button
                     android:id="@+id/btnCancelar"
@@ -91,7 +91,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginEnd="@dimen/margin_boton_gap"
                     android:text="@string/btn_cancelar"
                     android:textColor="@color/texto_secundario"/>
 
@@ -100,7 +100,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="@dimen/margin_boton_gap"
                     android:text="@string/btn_guardar"
                     android:backgroundTint="@color/naranja_acento"/>
 

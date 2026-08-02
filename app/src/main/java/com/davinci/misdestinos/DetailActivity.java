@@ -40,10 +40,10 @@ public class DetailActivity extends AppCompatActivity {
 
         btnFavorito.setOnClickListener(v -> {
             if (MainActivity.listaFavoritos.contains(destino)) {
-                MainActivity.listaFavoritos.remove(destino);
+                MainActivity.quitarDeFavoritos(destino);
                 Toast.makeText(this, R.string.msg_quitado, Toast.LENGTH_SHORT).show();
             } else {
-                MainActivity.listaFavoritos.add(destino);
+                MainActivity.marcarComoFavorito(destino);
                 Toast.makeText(this, R.string.msg_agregado, Toast.LENGTH_SHORT).show();
             }
             actualizarBoton();

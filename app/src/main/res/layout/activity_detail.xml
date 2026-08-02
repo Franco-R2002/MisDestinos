@@ -9,7 +9,7 @@
     <ImageView
         android:id="@+id/imgDetalle"
         android:layout_width="0dp"
-        android:layout_height="260dp"
+        android:layout_height="@dimen/imagen_detalle"
         android:scaleType="centerCrop"
         android:background="@color/separador"
         app:layout_constraintTop_toTopOf="parent"
@@ -21,10 +21,10 @@
         style="?attr/borderlessButtonStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_margin="8dp"
+        android:layout_margin="@dimen/margin_small"
         android:text="@string/btn_volver"
         android:textColor="@color/blanco"
-        android:backgroundTint="#88000000"
+        android:backgroundTint="@color/overlay_boton_volver"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"/>
 
@@ -40,13 +40,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/margin_medium">
 
             <TextView
                 android:id="@+id/txtDetalleNombre"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="22sp"
+                android:textSize="@dimen/texto_titulo"
                 android:textStyle="bold"
                 android:textColor="@color/texto_principal"/>
 
@@ -54,8 +54,8 @@
                 android:id="@+id/txtDetallePais"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textSize="16sp"
+                android:layout_marginTop="@dimen/margin_tiny"
+                android:textSize="@dimen/texto_normal"
                 android:textStyle="bold"
                 android:textColor="@color/naranja_acento"/>
 
@@ -63,9 +63,9 @@
                 android:id="@+id/txtDetalleDescripcion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:textSize="14sp"
-                android:lineSpacingExtra="4dp"
+                android:layout_marginTop="@dimen/margin_medium"
+                android:textSize="@dimen/texto_chico"
+                android:lineSpacingExtra="@dimen/margin_tiny"
                 android:textColor="@color/texto_secundario"/>
 
         </LinearLayout>
@@ -75,7 +75,7 @@
         android:id="@+id/btnFavorito"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
+        android:layout_margin="@dimen/margin_medium"
         android:text="@string/btn_agregar_favorito"
         android:backgroundTint="@color/naranja_acento"
         app:layout_constraintBottom_toBottomOf="parent"

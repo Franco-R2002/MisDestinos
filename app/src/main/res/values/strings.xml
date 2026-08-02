@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MisDestinos</string>
+    <string name="titulo_pantalla_principal">Destinos para descubrir</string>
+    <string name="titulo_nuevo_destino">Nuevo destino</string>
     <string name="btn_favoritos">⭐ Mis favoritos</string>
+    <string name="btn_favoritos_con_cantidad">⭐ Mis favoritos (%1$d)</string>
     <string name="btn_agregar">+ Agregar destino</string>
     <string name="btn_volver">← Volver</string>
     <string name="btn_agregar_favorito">Agregar a favoritos ♡</string>
@@ -20,4 +23,36 @@
     <string name="msg_guardado">¡Destino guardado!</string>
     <string name="msg_error_campos">Completá nombre, país y URL</string>
     <string name="msg_error_imagen">No se pudo cargar esa imagen</string>
+
+    <string name="titulo_login">Iniciar sesión</string>
+    <string name="titulo_registro">Crear cuenta</string>
+    <string name="hint_email">Correo electrónico</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="hint_confirmar_password">Confirmar contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="btn_registrarme">Registrarme</string>
+    <string name="btn_ir_a_registro">¿No tenés cuenta? Registrate</string>
+    <string name="btn_ir_a_login">¿Ya tenés cuenta? Iniciá sesión</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="msg_login_error_campos">Completá tu correo y contraseña</string>
+    <string name="msg_login_error">No se pudo iniciar sesión: %1$s</string>
+    <string name="msg_login_bienvenida">¡Bienvenido de nuevo!</string>
+    <string name="msg_registro_error_campos">Completá todos los campos</string>
+    <string name="msg_registro_error_password_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="msg_registro_error_password_no_coincide">Las contraseñas no coinciden</string>
+    <string name="msg_registro_error">No se pudo registrar: %1$s</string>
+    <string name="msg_registro_exitoso">¡Cuenta creada con éxito!</string>
+    <string name="msg_sesion_cerrada">Sesión cerrada</string>
+
+    <string name="btn_mi_perfil">Mi perfil</string>
+    <string name="titulo_perfil">Mi perfil</string>
+    <string name="label_email">Correo electrónico</string>
+    <string name="hint_nombre_perfil">Tu nombre</string>
+    <string name="hint_pais_origen">País de origen</string>
+    <string name="hint_destino_sonado">Tu próximo destino soñado</string>
+    <string name="btn_guardar_perfil">Guardar cambios</string>
+    <string name="msg_perfil_cargando">Cargando tu perfil…</string>
+    <string name="msg_perfil_error_carga">No se pudo cargar tu perfil: %1$s</string>
+    <string name="msg_perfil_actualizado">¡Perfil actualizado!</string>
+    <string name="msg_perfil_error_guardado">No se pudo guardar: %1$s</string>
 </resources>

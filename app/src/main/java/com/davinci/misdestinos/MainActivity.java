@@ -8,9 +8,14 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.bumptech.glide.Glide;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FieldValue;
+import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.ArrayList;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -18,14 +23,20 @@ public class MainActivity extends AppCompatActivity {
     public static ArrayList<Destino> listaDestinos = new ArrayList<>();
     public static ArrayList<Destino> listaFavoritos = new ArrayList<>();
 
+    private static final String COLECCION_USUARIOS = "usuarios";
+    private static final String CAMPO_FAVORITOS = "favoritos";
+
     private LinearLayout llListaDestinos;
 
     private Button btnFavoritos;
+    private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        auth = FirebaseAuth.getInstance();
 
         // Cargamos los destinos solo la primera vez
         if (listaDestinos.isEmpty()) {
@@ -36,12 +47,103 @@ public class MainActivity extends AppCompatActivity {
 
         btnFavoritos = findViewById(R.id.btnFavoritos);
         Button btnAgregar = findViewById(R.id.btnAgregar);
+        Button btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
+        Button btnMiPerfil = findViewById(R.id.btnMiPerfil);
 
         btnFavoritos.setOnClickListener(v ->
                 startActivity(new Intent(this, FavoritesActivity.class)));
 
         btnAgregar.setOnClickListener(v ->
                 startActivity(new Intent(this, AddDestinationActivity.class)));
+
+        btnMiPerfil.setOnClickListener(v ->
+                startActivity(new Intent(this, ProfileActivity.class)));
+
+        btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Si no hay sesión activa, no se puede quedar en esta pantalla.
+        if (auth.getCurrentUser() == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+
+        // Limpiamos de entrada para no arrastrar los favoritos de otra cuenta
+        // que haya usado la app antes en este mismo proceso.
+        listaFavoritos.clear();
+        sincronizarFavoritosDesdeFirestore();
+    }
+
+    /**
+     * Trae desde Firestore los nombres de los destinos favoritos del usuario
+     * logueado (documento usuarios/{uid}, campo "favoritos") y arma la lista local.
+     */
+    private void sincronizarFavoritosDesdeFirestore() {
+        String uid = auth.getCurrentUser().getUid();
+
+        FirebaseFirestore.getInstance()
+                .collection(COLECCION_USUARIOS)
+                .document(uid)
+                .get()
+                .addOnSuccessListener(documento -> {
+                    listaFavoritos.clear();
+
+                    @SuppressWarnings("unchecked")
+                    List<String> nombresFavoritos =
+                            (List<String>) documento.get(CAMPO_FAVORITOS);
+
+                    if (nombresFavoritos != null) {
+                        for (Destino destino : listaDestinos) {
+                            if (nombresFavoritos.contains(destino.nombre)) {
+                                listaFavoritos.add(destino);
+                            }
+                        }
+                    }
+
+                    pintarLista();
+                    actualizarContadorFavoritos();
+                });
+    }
+
+    /**
+     * Agrega un destino a favoritos: actualiza la lista local y el documento
+     * del usuario en Firestore, para que quede atado a su cuenta.
+     */
+    public static void marcarComoFavorito(Destino destino) {
+        if (listaFavoritos.contains(destino)) return;
+        listaFavoritos.add(destino);
+
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        FirebaseFirestore.getInstance()
+                .collection(COLECCION_USUARIOS)
+                .document(uid)
+                .update(CAMPO_FAVORITOS, FieldValue.arrayUnion(destino.nombre));
+    }
+
+    /**
+     * Quita un destino de favoritos: actualiza la lista local y el documento
+     * del usuario en Firestore.
+     */
+    public static void quitarDeFavoritos(Destino destino) {
+        listaFavoritos.remove(destino);
+
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+        FirebaseFirestore.getInstance()
+                .collection(COLECCION_USUARIOS)
+                .document(uid)
+                .update(CAMPO_FAVORITOS, FieldValue.arrayRemove(destino.nombre));
+    }
+
+    private void cerrarSesion() {
+        auth.signOut();
+        listaFavoritos.clear();
+        Toast.makeText(this, R.string.msg_sesion_cerrada, Toast.LENGTH_SHORT).show();
+        startActivity(new Intent(this, LoginActivity.class));
+        finish();
     }
 
     @Override
@@ -56,7 +158,7 @@ public class MainActivity extends AppCompatActivity {
         if (cantidad == 0) {
             btnFavoritos.setText(R.string.btn_favoritos);
         } else {
-            btnFavoritos.setText("⭐ Mis favoritos (" + cantidad + ")");
+            btnFavoritos.setText(getString(R.string.btn_favoritos_con_cantidad, cantidad));
         }
     }
 

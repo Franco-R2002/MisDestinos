@@ -70,7 +70,7 @@ public class FavoritesActivity extends AppCompatActivity {
             });
 
             btnQuitar.setOnClickListener(v -> {
-                MainActivity.listaFavoritos.remove(favorito);
+                MainActivity.quitarDeFavoritos(favorito);
                 llListaFavoritos.removeView(fila);
                 if (MainActivity.listaFavoritos.isEmpty()) {
                     txtSinFavoritos.setVisibility(View.VISIBLE);
@@ -82,9 +82,9 @@ public class FavoritesActivity extends AppCompatActivity {
         int cantidad = MainActivity.listaFavoritos.size();
         TextView titulo = findViewById(R.id.txtTituloFavoritos);
         if (cantidad > 0) {
-            titulo.setText("⭐ Mis favoritos (" + cantidad + ")");
+            titulo.setText(getString(R.string.btn_favoritos_con_cantidad, cantidad));
         } else {
-            titulo.setText("⭐ Mis favoritos");
+            titulo.setText(R.string.btn_favoritos);
         }
     }
 }

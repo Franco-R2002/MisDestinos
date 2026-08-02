@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "515254503896",
+    "project_id": "mis-destinos-43126",
+    "storage_bucket": "mis-destinos-43126.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:515254503896:android:8ee0894dc0f4589d998aad",
+        "android_client_info": {
+          "package_name": "com.davinci.misdestinos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfYueVkQvtphF4yhusFUTK3YxJlnIK9Nw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
